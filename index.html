@@ -41,11 +41,25 @@ button{border:0;cursor:pointer;font:inherit}.tg{background:#f4c747;color:#17120a
 const packs=[50,100,250,500,1000,2500];
 const catalog=document.getElementById('catalog');
 packs.forEach((n,i)=>{const el=document.createElement('article');el.className='card '+(n===500?'popular':'');el.innerHTML=(n===500?'<div class="tag">ПОПУЛЯРНОЕ</div>':'')+`<div class="amount"><b>★</b> ${n.toLocaleString('ru-RU')}</div><div class="desc">Telegram Stars</div><button class="buy" onclick="order(${n})">Выбрать пакет</button>`;catalog.appendChild(el)});
-function openModal(type){const c=document.getElementById('modalcontent');if(type==='login')c.innerHTML='<h3>Вход в KrakovShop</h3><p>Авторизация будет проходить через официальную систему Telegram Login. Для её подключения понадобится создать бота и привязать домен.</p><button class="tg" onclick="closeModal()">Понятно</button>';if(type==='account')c.innerHTML='<h3>Личный кабинет</h3><p>После подключения Telegram Login здесь появятся имя пользователя, профиль и настройки аккаунта.</p><button class="tg" onclick="closeModal()">Закрыть</button>';if(type==='orders')c.innerHTML='<h3>Мои заказы</h3><p>История заказов появится после подключения базы данных и оформления реальных заказов.</p><button class="tg" onclick="closeModal()">Закрыть</button>';document.getElementById('modalback').style.
-  function order(n) {
-  window.location.href = `https://t.me/KrakovStars_bot?start=stars_${n}`;
+function openModal(type){
+  const c=document.getElementById('modalcontent');
+
+  if(type==='login') c.innerHTML='<h3>Вход в KrakovShop</h3><p>Авторизация будет проходить через официальную систему Telegram Login. Для её подключения понадобится создать бота и привязать домен.</p><button class="tg" onclick="closeModal()">Понятно</button>';
+
+  if(type==='account') c.innerHTML='<h3>Личный кабинет</h3><p>После подключения Telegram Login здесь появятся имя пользователя, профиль и настройки аккаунта.</p><button class="tg" onclick="closeModal()">Закрыть</button>';
+
+  if(type==='orders') c.innerHTML='<h3>Мои заказы</h3><p>История заказов появится после подключения базы данных и оформления реальных заказов.</p><button class="tg" onclick="closeModal()">Закрыть</button>';
+
+  document.getElementById('modalback').style.display='flex';
 }
-function closeModal(){document.getElementById('modalback').style.display='none'}
+
+function order(n){
+  window.location.href='https://t.me/KrakovStars_bot?start=stars_'+n;
+}
+
+function closeModal(){
+  document.getElementById('modalback').style.display='none';
+}
 </script>
 </body>
 </html>
